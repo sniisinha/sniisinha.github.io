@@ -328,6 +328,10 @@
       padding-bottom: 1px;
       transition: color 0.2s, border-color 0.2s;
     }
+    .projects-more {
+      margin-top: 2.5rem;
+      text-align: center;
+    }
     .project-link:hover { color: var(--accent); border-color: var(--accent); }
     .project-placeholder {
       font-size: 0.82rem;
@@ -410,8 +414,8 @@
     <a class="nav-logo" href="#hero">Snigdha Sinha</a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#research">Research</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -434,7 +438,7 @@
         <p class="hero-aside-label">Currently</p>
         <p class="hero-aside-value">MS Computer Science<br>Boston University</p>
         <p class="hero-aside-label">Previously</p>
-        <p class="hero-aside-value">ML Engineer@<br>Deloitte</p>
+        <p class="hero-aside-value">ML Scientist@<br>Deloitte</p>
       </div>
       <img src="profile.jpeg" alt="Snigdha Sinha" class="hero-photo" />
     </div>
@@ -451,33 +455,6 @@
       <p>That work grew out of a longer interest in how models learn visual representations: comparing Swin Transformer and ConvNeXt encoders in UNet segmentation pipelines, building multi-face detection systems, and benchmarking CNNs against Vision Transformers for robustness under distribution shift.</p>
       <p>Next, I'm taking that foundation into multimodal research, working on <strong>multimodal LLMs</strong> and <strong>vision-language models (VLMs)</strong>: how models can connect what they see with language and reason across both.</p>
       <p>Before grad school, I spent two years at Deloitte building and deploying ML pipelines for pricing, demand forecasting, and NLP on GCP. That experience shapes how I approach research: rigorous experiments, backed by systems that are reproducible and built to scale.</p>
-    </div>
-  </section>
-
-  <!-- Research -->
-  <section id="research">
-    <div>
-      <p class="section-label fade-in">Research</p>
-      <h2 class="section-title fade-in">What I've been investigating.</h2>
-    </div>
-    <div class="research-item fade-in">
-      <span class="experience-date">Apr 2026 – Aug 2026</span>
-      <h3 class="experience-role">Computer Vision for Medical Imaging</h3>
-      <p class="experience-company">Graduate Research Assistant — Boston University, Boston, MA</p>
-      <p class="research-summary">Studied how computer vision feature extractors and backbone architectures perform on medical image classification and segmentation, then built the tooling to test those ideas in practice.</p>
-      <ul class="experience-bullets">
-        <li>Designed and built an agent-orchestrated AutoML system with a Gradio interface and CPU/GPU routing for running classification and segmentation experiments.</li>
-        <li>Developed a custom backbone upload system within the medical imaging pipeline, enabling experimentation with new feature extractor architectures through governed model packaging for reproducible export.</li>
-        <li>Engineered a manifest generation and normalization system that standardizes diverse medical imaging dataset formats, with automated validation and error handling for consistent, reliable data across experiments.</li>
-      </ul>
-      <div class="research-tags">
-        <span class="research-tag">Medical Imaging</span>
-        <span class="research-tag">Segmentation</span>
-        <span class="research-tag">Classification</span>
-        <span class="research-tag">Backbone Architectures</span>
-        <span class="research-tag">AutoML</span>
-        <span class="research-tag">Agents</span>
-      </div>
     </div>
   </section>
 
@@ -518,6 +495,33 @@
     </div>
   </section>
 
+  <!-- Research -->
+  <section id="research">
+    <div>
+      <p class="section-label fade-in">Research</p>
+      <h2 class="section-title fade-in">What I've been investigating.</h2>
+    </div>
+    <div class="research-item fade-in">
+      <span class="experience-date">Apr 2026 – Aug 2026</span>
+      <h3 class="experience-role">Computer Vision for Medical Imaging</h3>
+      <p class="experience-company">Graduate Research Assistant — Boston University, Boston, MA</p>
+      <p class="research-summary">Studied how computer vision feature extractors and backbone architectures perform on medical image classification and segmentation, then built the tooling to test those ideas in practice.</p>
+      <ul class="experience-bullets">
+        <li>Designed and built an agent-orchestrated AutoML system with a Gradio interface and CPU/GPU routing for running classification and segmentation experiments.</li>
+        <li>Developed a custom backbone upload system within the medical imaging pipeline, enabling experimentation with new feature extractor architectures through governed model packaging for reproducible export.</li>
+        <li>Engineered a manifest generation and normalization system that standardizes diverse medical imaging dataset formats, with automated validation and error handling for consistent, reliable data across experiments.</li>
+      </ul>
+      <div class="research-tags">
+        <span class="research-tag">Medical Imaging</span>
+        <span class="research-tag">Segmentation</span>
+        <span class="research-tag">Classification</span>
+        <span class="research-tag">Backbone Architectures</span>
+        <span class="research-tag">AutoML</span>
+        <span class="research-tag">Agents</span>
+      </div>
+    </div>
+  </section>
+
   <!-- Projects -->
   <section id="projects">
     <p class="section-label fade-in">Work</p>
@@ -525,22 +529,22 @@
     <div class="projects-grid fade-in">
       <div class="project-card">
         <p class="project-num">01</p>
+        <h3 class="project-title">File Agent &amp; Policy Q&amp;A Assistant</h3>
+        <div class="project-tags">
+          <span class="research-tag">LLM Agents</span>
+          <span class="research-tag">NLP</span>
+        </div>
+        <p class="project-desc">LLM agent built from scratch in Python on Qwen3-14B, with no agent SDK, for file, CSV, coding, and debugging tasks. Includes a policy Q&amp;A assistant that answers with verified citations and says "not covered" instead of guessing.</p>
+        <a href="https://github.com/sniisinha/policy-QA-agent" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="project-card">
+        <p class="project-num">02</p>
         <h3 class="project-title">Vision Transformer & Multi-Face Detection System</h3>
         <div class="project-tags">
           <span class="research-tag">Computer Vision</span>
         </div>
         <p class="project-desc">Swin Transformer and ConvNeXT as UNet encoder backbones for image segmentation, plus a production-ready FaceNet pipeline that automatically organises images into per-person folders.</p>
         <a href="https://github.com/sniisinha/SwinUnet-MultiFace-FaceNet" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-      <div class="project-card">
-        <p class="project-num">02</p>
-        <h3 class="project-title">Image Caption Generator</h3>
-        <div class="project-tags">
-          <span class="research-tag">Computer Vision</span>
-          <span class="research-tag">NLP</span>
-        </div>
-        <p class="project-desc">Tool to automatically generate captions for images using a transformer-based model.</p>
-        <a href="https://github.com/sniisinha/image-caption-generator" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
       <div class="project-card">
         <p class="project-num">03</p>
@@ -560,6 +564,9 @@
         <p class="project-desc">Console-based, turn-based RPG in Java with two game modes: open-world exploration with markets and battles, and a 3-lane tactical battle on an 8x8 grid with terrain bonuses and monster AI. Built with object-oriented design using State, Factory, Strategy, and Facade patterns, with save/load, leaderboards, and JUnit 5 tests.</p>
         <a href="https://github.com/sniisinha/legendsofvalor" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
+    </div>
+    <div class="projects-more fade-in">
+      <a href="https://github.com/sniisinha" class="project-link" target="_blank" rel="noopener">See more on GitHub →</a>
     </div>
   </section>
 
