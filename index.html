@@ -1,645 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Snigdha Sinha</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --ink:    #1a1a1a;
-      --soft:   #f5f3ef;
-      --muted:  #8a8070;
-      --accent: #c05a2e;
-      --rule:   #ddd8d0;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
-      background: var(--soft);
-      color: var(--ink);
-      line-height: 1.7;
-    }
-
-    /* ── Nav ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.25rem 4rem;
-      background: var(--soft);
-      border-bottom: 1px solid var(--rule);
-    }
-    .nav-logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.1rem;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a {
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--ink); }
-
-    /* ── Hero ── */
-    #hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding-top: 5rem;
-    }
-    .hero-text {
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 6rem 4rem 6rem 4rem;
-      border-right: 1px solid var(--rule);
-    }
-    .hero-eyebrow {
-      font-size: 0.75rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.5rem;
-    }
-    .hero-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(3rem, 6vw, 5.5rem);
-      line-height: 1.05;
-      margin-bottom: 1.75rem;
-      color: var(--ink);
-    }
-    .hero-tagline {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 38ch;
-      line-height: 1.8;
-    }
-    .hero-cta {
-      margin-top: 2.5rem;
-      display: flex; gap: 1rem; flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-block;
-      padding: 0.65rem 1.75rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-    .btn-primary {
-      background: var(--ink);
-      color: var(--soft);
-    }
-    .btn-primary:hover { background: var(--accent); }
-    .btn-outline {
-      border: 1px solid var(--ink);
-      color: var(--ink);
-    }
-    .btn-outline:hover { background: var(--ink); color: var(--soft); }
-
-    .hero-aside {
-      display: grid;
-      grid-template-columns: auto auto;
-      align-items: center;
-      gap: 3rem;
-      padding: 4rem;
-    }
-
-    .hero-aside-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .hero-aside-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-    .hero-aside-value {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1rem;
-      color: var(--ink);
-      margin-bottom: 2rem;
-    }
-    .hero-photo {
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      border: 3px solid var(--rule);
-      margin-top: -20px;
-    }
-
-    /* ── Sections ── */
-    section { padding: 6rem 4rem; border-top: 1px solid var(--rule); }
-
-    .section-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-    .section-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.1;
-      margin-bottom: 3rem;
-      max-width: 20ch;
-    }
-
-    /* ── About ── */
-    #about { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
-    .about-body p {
-      font-size: 1rem;
-      color: #444;
-      max-width: 65ch;
-      margin-bottom: 1.25rem;
-    }
-
-    /* ── Research ── */
-    #research { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
-    .research-item {
-      padding: 2.25rem;
-      border: 1px solid var(--rule);
-      border-left: 3px solid var(--accent);
-    }
-    .research-summary {
-      font-size: 0.95rem;
-      color: #444;
-      margin-bottom: 1.25rem;
-    }
-    .research-tags {
-      display: flex; flex-wrap: wrap; gap: 0.5rem;
-      margin-top: 1.5rem;
-    }
-    .research-tag {
-      padding: 0.25rem 0.75rem;
-      border: 1px solid var(--rule);
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-
-     /* ── Experience ── */
-     .timeline {
-      position: relative;
-      padding-left: 2rem;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 8px;
-      bottom: 8px;
-      width: 1px;
-      background: var(--rule);
-    }
-
-    .timeline-item {
-      position: relative;
-      padding: 0 0 3.5rem 2.5rem;
-    }
-
-    .timeline-item:last-child {
-      padding-bottom: 0;
-    }
-
-    .timeline-marker {
-      position: absolute;
-      left: -4px;
-      top: 8px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--soft);
-      outline: 1px solid var(--accent);
-    }
-
-    .timeline-content {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .experience-date {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
-    }
-
-    .experience-role {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.2rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .experience-company {
-      font-size: 0.85rem;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    .experience-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .experience-bullets li {
-      font-size: 0.88rem;
-      color: #444;
-      padding-left: 1rem;
-      position: relative;
-      line-height: 1.7;
-    }
-
-    .experience-bullets li::before {
-      content: '–';
-      position: absolute;
-      left: 0;
-      color: var(--muted);
-    }
-
-    /* ── Projects ── */
-    /* Flex-wrap so cards on every row (including a partial last row) stretch to fill the width */
-    #projects .projects-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-    }
-    .project-card {
-      flex: 1 1 300px;
-      background: var(--soft);
-      border: 1px solid var(--rule);
-      padding: 2.25rem;
-      transition: background 0.2s;
-    }
-    .project-card:hover { background: #eceae4; }
-    .project-num {
-      font-family: 'DM Serif Display', serif;
-      font-size: 0.85rem;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-    .project-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.2rem;
-      margin-bottom: 0.75rem;
-      line-height: 1.3;
-    }
-    .project-tags {
-      display: flex; flex-wrap: wrap; gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-    .project-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 1.25rem;
-    }
-    .project-link {
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--ink);
-      padding-bottom: 1px;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .projects-more {
-      margin-top: 2.5rem;
-      text-align: center;
-    }
-    .project-link:hover { color: var(--accent); border-color: var(--accent); }
-    .project-placeholder {
-      font-size: 0.82rem;
-      color: var(--rule);
-      font-style: italic;
-    }
-
-    /* ── Skills ── */
-    #skills { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
-    .skills-grid {
-      display: flex; flex-wrap: wrap; gap: 0.6rem;
-    }
-    .skill-tag {
-      padding: 0.4rem 1rem;
-      border: 1px solid var(--rule);
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
-      color: var(--ink);
-      background: transparent;
-      transition: all 0.2s;
-    }
-    .skill-tag:hover { background: var(--ink); color: var(--soft); border-color: var(--ink); }
-
-    /* ── Contact ── */
-    #contact { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-    .contact-links { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 0.5rem; }
-    .contact-item {
-      display: flex; align-items: center; gap: 1rem;
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 0.9rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--rule);
-      transition: color 0.2s;
-    }
-    .contact-item:hover { color: var(--accent); }
-    .contact-item:last-child { border-bottom: none; }
-    .contact-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    /* ── Footer ── */
-    footer {
-      padding: 2rem 4rem;
-      border-top: 1px solid var(--rule);
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    /* ── Animations ── */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .fade-in.visible { opacity: 1; transform: none; }
-
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { gap: 1.25rem; }
-      #hero { grid-template-columns: 1fr; }
-      .hero-text { padding: 5rem 1.5rem 2rem; border-right: none; border-bottom: 1px solid var(--rule); }
-      .hero-aside { padding: 2rem 1.5rem; }
-      section { padding: 4rem 1.5rem; }
-      #about, #research, #skills, #contact { grid-template-columns: 1fr; gap: 2rem; }
-      .research-item { padding: 1.5rem; }
-      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snigdha Sinha</title>
+<meta name="description" content="Hi! I’m Snigdha. I work on machine learning and computer vision, and I’m curious how models connect what they see with language.">
+<meta property="og:title" content="Snigdha Sinha">
+<meta property="og:description" content="I work on machine learning and computer vision, and I’m curious how models connect what they see with language.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sniisinha.github.io/">
+<meta name="theme-color" content="#ECEEEF">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/space-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
+<noscript><p class="nojs">This portfolio needs JavaScript to open its pages. You can still read <a href="assets/Snigdha-Sinha-Resume.pdf">my resume</a>, see my work on <a href="https://github.com/sniisinha">GitHub</a> or <a href="mailto:snigdhasinha2024@gmail.com">email me</a>.</p></noscript>
+<div class="page">
 
-  <nav>
-    <a class="nav-logo" href="#hero">Snigdha Sinha</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<main class="home">
+<div class="player">
+<button class="disc" aria-label="Slide the record out to open the playlist"><img src="assets/img/record.webp" alt="" width="1500" height="1500"></button>
+<div class="slip"><img src="assets/img/lake.webp" alt="Record sleeve: a pale moon over a still lake, with mountains behind it" width="1000" height="1000"></div>
+</div>
+<div class="words">
+<h1 class="name"><span>Snigdha </span><span>Sinha</span></h1>
+<svg class="wave" aria-hidden="true" viewBox="0 0 230 88" fill="currentColor"><rect x="2" y="39" width="5" height="10" rx="2.5"></rect><rect x="12" y="31" width="5" height="26" rx="2.5"></rect><rect x="22" y="36" width="5" height="16" rx="2.5"></rect><rect x="32" y="19" width="5" height="50" rx="2.5"></rect><rect x="42" y="27" width="5" height="34" rx="2.5"></rect><rect x="52" y="11" width="5" height="66" rx="2.5"></rect><rect x="62" y="24" width="5" height="40" rx="2.5"></rect><rect x="72" y="35" width="5" height="18" rx="2.5"></rect><rect x="82" y="22" width="5" height="44" rx="2.5"></rect><rect x="92" y="4" width="5" height="80" rx="2.5"></rect><rect x="102" y="16" width="5" height="56" rx="2.5"></rect><rect x="112" y="29" width="5" height="30" rx="2.5"></rect><rect x="122" y="13" width="5" height="62" rx="2.5"></rect><rect x="132" y="0" width="5" height="88" rx="2.5"></rect><rect x="142" y="20" width="5" height="48" rx="2.5"></rect><rect x="152" y="32" width="5" height="24" rx="2.5"></rect><rect x="162" y="15" width="5" height="58" rx="2.5"></rect><rect x="172" y="25" width="5" height="38" rx="2.5"></rect><rect x="182" y="9" width="5" height="70" rx="2.5"></rect><rect x="192" y="30" width="5" height="28" rx="2.5"></rect><rect x="202" y="21" width="5" height="46" rx="2.5"></rect><rect x="212" y="34" width="5" height="20" rx="2.5"></rect><rect x="222" y="39" width="5" height="10" rx="2.5"></rect></svg>
+<div><p class="hi">Hi! I’m Snigdha. I work on machine learning and computer vision, and I’m curious how models connect what they see with language.</p><p class="hi">Slide the record out and start exploring.</p></div>
+</div>
+</main>
 
-  <!-- Hero -->
-  <section id="hero">
-    <div class="hero-text">
-      <p class="hero-eyebrow fade-in">Machine Learning · Computer Vision · NLP</p>
-      <h1 class="hero-name fade-in">Snigdha<br>Sinha</h1>
-      <p class="hero-tagline fade-in">CS graduate student at Boston University, building scalable ML solutions that bridge research and real-world impact.</p>
-      <div class="hero-cta fade-in">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <a href="#contact" class="btn btn-outline">Get in Touch</a>
-      </div>
-    </div>
-    <div class="hero-aside fade-in">
-      <div class="hero-aside-info">
-        <p class="hero-aside-label">Currently</p>
-        <p class="hero-aside-value">MS Computer Science<br>Boston University</p>
-        <p class="hero-aside-label">Previously</p>
-        <p class="hero-aside-value">ML Scientist@<br>Deloitte</p>
-      </div>
-      <img src="profile.jpeg" alt="Snigdha Sinha" class="hero-photo" />
-    </div>
-  </section>
+<main class="menu" hidden>
+<button class="back tohome"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10.500 5.500L4 12l6.500 6.500"></path></svg>Home</span></button>
+<button class="me tohome" aria-label="Snigdha Sinha, 2026: back to home"><span><b>Snigdha Sinha</b>© 2026</span><img src="assets/img/snigdha.webp" alt="" width="360" height="360"></button>
+<div class="big"><img src="assets/img/record.webp" alt="" width="1500" height="1500"><div class="label"><img src="assets/img/lake.webp" alt="" width="1000" height="1000"></div></div>
+<div class="list">
+<h1 tabindex="-1">Playlist</h1>
+<ol>
+<li><button class="track" data-go="about"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></i><b>About me</b><em>A little bit about me</em></button></li>
+<li><button class="track" data-go="experience"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></i><b>Experience</b><em>My professional history</em></button></li>
+<li><button class="track" data-go="research"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></i><b>Research</b><em>What I’ve studied</em></button></li>
+<li><button class="track" data-go="projects"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></i><b>Projects</b><em>What I’ve built</em></button></li>
+<li><button class="track" data-go="off"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></i><b>Off the clock</b><em>Books, films and music</em></button></li>
+</ol>
+</div>
+</main>
 
-  <!-- About -->
-  <section id="about">
-    <div>
-      <p class="section-label fade-in">About</p>
-      <h2 class="section-title fade-in">A bit about me.</h2>
-    </div>
-    <div class="about-body fade-in">
-      <p>I'm a CS graduate student at Boston University, and my research centers on computer vision. As a Graduate Research Assistant at BU, I studied how feature extractors and backbone architectures perform on medical image classification and segmentation, and built an agent-orchestrated AutoML system to put those findings into practice.</p>
-      <p>That work grew out of a longer interest in how models learn visual representations: comparing Swin Transformer and ConvNeXt encoders in UNet segmentation pipelines, building multi-face detection systems, and benchmarking CNNs against Vision Transformers for robustness under distribution shift.</p>
-      <p>Next, I'm taking that foundation into multimodal research, working on <strong>multimodal LLMs</strong> and <strong>vision-language models (VLMs)</strong>: how models can connect what they see with language and reason across both.</p>
-      <p>Before grad school, I spent two years at Deloitte building and deploying ML pipelines for pricing, demand forecasting, and NLP on GCP. That experience shapes how I approach research: rigorous experiments, backed by systems that are reproducible and built to scale.</p>
-    </div>
-  </section>
+<div class="fly" hidden aria-hidden="true"><img src="assets/img/record.webp" alt="" width="1500" height="1500"><i><img src="assets/img/label-about.webp" alt="" width="480" height="480"><img src="assets/img/lake.webp" alt="" width="1000" height="1000"></i></div>
 
-  <!-- Experience -->
-  <section id="experience">
-    <p class="section-label fade-in">Experience</p>
-    <h2 class="section-title fade-in">Where I've worked.</h2>
-    <div class="timeline fade-in">
-  
-      <div class="timeline-item">
-        <div class="timeline-marker"></div>
-        <div class="timeline-content">
-          <span class="experience-date">Aug 2023 – Aug 2025</span>
-          <h3 class="experience-role">Data Scientist</h3>
-          <p class="experience-company">Deloitte USI — Bangalore, India</p>
-          <ul class="experience-bullets">
-            <li>Architected a GLM-based pricing engine integrating Pyomo and Gurobi solvers, improving demand forecast accuracy by 12% and reducing infeasible optimization solutions by 30%.</li>
-            <li>Led end-to-end deployment and monitoring of optimization pipelines on GCP, enabling scalable data-driven decision making.</li>
-            <li>Engineered a PySpark and Mini Batch KMeans clustering solution, increasing processing speed by 4x and reducing memory usage by 25%.</li>
-            <li>Developed semantic embeddings using MPNet and BERT transformers, enhancing downstream analytics precision by 30%.</li>
-          </ul>
-        </div>
-      </div>
-  
-      <div class="timeline-item">
-        <div class="timeline-marker"></div>
-        <div class="timeline-content">
-          <span class="experience-date">Jul 2022 – Dec 2022</span>
-          <h3 class="experience-role">Software Engineering Intern</h3>
-          <p class="experience-company">Samsung R&D Institute — Bangalore, India</p>
-          <ul class="experience-bullets">
-            <li>Designed and built a custom C++ library to simulate a local Bixby environment, creating a reproducible testing workflow for ML evaluation.</li>
-            <li>Developed scalable multi-threaded server-client architectures using TCP/IP and Linux sockets, improving reliability of high-volume data streaming pipelines.</li>
-          </ul>
-        </div>
-      </div>
-  
-    </div>
-  </section>
+<main class="sect" hidden>
+<p class="skipnote">Use the player to skip tracks or see them all.</p>
+<div class="me"><span><b>Snigdha Sinha</b>© 2026</span><img src="assets/img/snigdha.webp" alt="" width="360" height="360"></div>
+<div class="pl">
+<div class="tab">Track 1 of 5</div>
+<button class="tolist"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10.500 5.500L4 12l6.500 6.500"></path></svg>Playlist</button>
+<div class="pcard">
+<div class="now"><button class="disk" data-nav aria-expanded="false" aria-label="Open the pages menu"><img src="assets/img/record.webp" alt="" width="1500" height="1500"><i aria-hidden="true"><img src="assets/img/label-about.webp" alt="" width="480" height="480"></i></button><div aria-live="polite"><h1 tabindex="-1">About me</h1><p>Snigdha Sinha</p></div></div>
+<div class="bar" aria-hidden="true"><i></i><b></b></div>
+<div class="pkeys">
+<button class="key prev" data-go="off" aria-label="Previous: Off the clock" title="Off the clock"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h2.400v14H5zM19 5v14L8.500 12z"></path></svg></button>
+<button class="key play" data-nav aria-expanded="false" aria-label="Menu: see all the pages"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"></path></svg><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><em>Menu</em></button>
+<button class="key next" data-go="experience" aria-label="Next: Experience" title="Experience"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M16.600 5H19v14h-2.400zM5 5v14l10.500-7z"></path></svg></button>
+</div>
+</div>
+</div>
+<div class="veil nav-veil"></div>
+<nav class="nav" aria-label="Pages">
+<button class="shut"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>Close</button>
+<ul>
+<li><button data-go="home">Home</button></li>
+<li><button data-go="menu">Playlist</button></li>
+<li><button data-go="about">About me</button></li>
+<li><button data-go="experience">Experience</button></li>
+<li><button data-go="research">Research</button></li>
+<li><button data-go="projects">Projects</button></li>
+<li><button data-go="off">Off the clock</button></li>
+</ul>
+</nav>
+<!-- about -->
+<div data-in="about" class="intro"><h2>Hi, I’m Snigdha.</h2><div class="line"><p>I like asking how models learn to see.</p><button class="cv pop" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"></path></svg>View full resume</button><a class="cv pdf" href="assets/Snigdha-Sinha-Resume.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"></path></svg>View full resume</a></div></div>
 
-  <!-- Research -->
-  <section id="research">
-    <div>
-      <p class="section-label fade-in">Research</p>
-      <h2 class="section-title fade-in">What I've been investigating.</h2>
-    </div>
-    <div class="research-item fade-in">
-      <span class="experience-date">Apr 2026 – Aug 2026</span>
-      <h3 class="experience-role">Computer Vision for Medical Imaging</h3>
-      <p class="experience-company">Graduate Research Assistant — Boston University, Boston, MA</p>
-      <p class="research-summary">Studied how computer vision feature extractors and backbone architectures perform on medical image classification and segmentation, then built the tooling to test those ideas in practice.</p>
-      <ul class="experience-bullets">
-        <li>Designed and built an agent-orchestrated AutoML system with a Gradio interface and CPU/GPU routing for running classification and segmentation experiments.</li>
-        <li>Developed a custom backbone upload system within the medical imaging pipeline, enabling experimentation with new feature extractor architectures through governed model packaging for reproducible export.</li>
-        <li>Engineered a manifest generation and normalization system that standardizes diverse medical imaging dataset formats, with automated validation and error handling for consistent, reliable data across experiments.</li>
-      </ul>
-      <div class="research-tags">
-        <span class="research-tag">Medical Imaging</span>
-        <span class="research-tag">Segmentation</span>
-        <span class="research-tag">Classification</span>
-        <span class="research-tag">Backbone Architectures</span>
-        <span class="research-tag">AutoML</span>
-        <span class="research-tag">Agents</span>
-      </div>
-    </div>
-  </section>
+<div class="veil open sheet-veil" hidden style="z-index:11"></div>
+<div class="sheet" hidden role="dialog" aria-modal="true" aria-label="Resume">
+<header><h2>Resume</h2><a class="cv" href="assets/Snigdha-Sinha-Resume.pdf" download="Snigdha-Sinha-Resume.pdf"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>Download</a><button class="shut"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>Close</button></header>
+<div class="paper" tabindex="0" aria-label="Resume page"><div><img loading="lazy" src="assets/img/resume.webp" alt="Snigdha Sinha’s resume: education, technical skills, experience and projects. Download the PDF for selectable text." width="1700" height="2200"><a href="https://www.linkedin.com/in/snigdha-sinha-bab208193/" target="_blank" rel="noopener" aria-label="LinkedIn" style="left:39.30%;top:6.94%;width:6.63%;height:1.51%"></a><a href="https://github.com/sniisinha" target="_blank" rel="noopener" aria-label="GitHub" style="left:47.15%;top:6.94%;width:5.72%;height:1.51%"></a><a href="https://sniisinha.github.io/" target="_blank" rel="noopener" aria-label="Portfolio" style="left:54.08%;top:6.94%;width:6.50%;height:1.51%"></a><a href="https://github.com/sniisinha/policy-QA-agent" target="_blank" rel="noopener" aria-label="Policy and Compliance Q&amp;A Agent on GitHub" style="left:4.54%;top:79.45%;width:28.07%;height:1.96%"></a><a href="https://github.com/sniisinha/SwinUnet-MultiFace-FaceNet" target="_blank" rel="noopener" aria-label="Multi-Face Detection System on GitHub" style="left:4.54%;top:91.61%;width:42.83%;height:1.96%"></a></div></div>
+</div>
 
-  <!-- Projects -->
-  <section id="projects">
-    <p class="section-label fade-in">Work</p>
-    <h2 class="section-title fade-in">Selected projects.</h2>
-    <div class="projects-grid fade-in">
-      <div class="project-card">
-        <p class="project-num">01</p>
-        <h3 class="project-title">File Agent &amp; Policy Q&amp;A Assistant</h3>
-        <div class="project-tags">
-          <span class="research-tag">LLM Agents</span>
-          <span class="research-tag">NLP</span>
-        </div>
-        <p class="project-desc">LLM agent built from scratch in Python on Qwen3-14B, with no agent SDK, for file, CSV, coding, and debugging tasks. Includes a policy Q&amp;A assistant that answers with verified citations and says "not covered" instead of guessing.</p>
-        <a href="https://github.com/sniisinha/policy-QA-agent" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-      <div class="project-card">
-        <p class="project-num">02</p>
-        <h3 class="project-title">Vision Transformer & Multi-Face Detection System</h3>
-        <div class="project-tags">
-          <span class="research-tag">Computer Vision</span>
-        </div>
-        <p class="project-desc">Swin Transformer and ConvNeXT as UNet encoder backbones for image segmentation, plus a production-ready FaceNet pipeline that automatically organises images into per-person folders.</p>
-        <a href="https://github.com/sniisinha/SwinUnet-MultiFace-FaceNet" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-      <div class="project-card">
-        <p class="project-num">03</p>
-        <h3 class="project-title">CIFAR-100 Robustness Benchmark</h3>
-        <div class="project-tags">
-          <span class="research-tag">Computer Vision</span>
-        </div>
-        <p class="project-desc">Empirical comparison of three image classifiers — scratch CNN, fine-tuned ResNet-50, and fine-tuned ViT-B/16 — on CIFAR-100, with a 19-corruption OOD robustness evaluation. ViT achieved 89.51% test accuracy using SWAG E2E weights and layer-wise learning rate decay across all 12 encoder blocks.</p>
-        <a href="https://github.com/sniisinha/cifar100-robustness-benchmark" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-      <div class="project-card">
-        <p class="project-num">04</p>
-        <h3 class="project-title">Legends of Valor Game</h3>
-        <div class="project-tags">
-          <span class="research-tag">Software Engineering</span>
-        </div>
-        <p class="project-desc">Console-based, turn-based RPG in Java with two game modes: open-world exploration with markets and battles, and a 3-lane tactical battle on an 8x8 grid with terrain bonuses and monster AI. Built with object-oriented design using State, Factory, Strategy, and Facade patterns, with save/load, leaderboards, and JUnit 5 tests.</p>
-        <a href="https://github.com/sniisinha/legendsofvalor" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-    </div>
-    <div class="projects-more fade-in">
-      <a href="https://github.com/sniisinha" class="project-link" target="_blank" rel="noopener">See more on GitHub →</a>
-    </div>
-  </section>
+<p data-in="about" class="story">I work on machine learning and computer vision. My projects have taken me from comparing Swin Transformer and ConvNeXt encoders to building multi-face detection and testing how CNNs and Vision Transformers hold up when the images change. Before grad school, I spent two years at Deloitte building and deploying ML pipelines for pricing, demand forecasting and NLP on GCP. It shaped how I do research: rigorous experiments, backed by systems that are reproducible and built to scale. At Boston University, I turned to medical images. As a Graduate Research Assistant, I studied how feature extractors and backbone architectures perform on classification and segmentation, then built an agent-orchestrated AutoML system to put the findings into practice. Next, I want models to connect sight and language, so I’m moving into multimodal LLMs and vision-language models. Off the clock, it’s <a href="#off-the-clock" data-go="off">music, films and books</a>.</p>
 
-  <!-- Skills -->
-  <section id="skills">
-    <div>
-      <p class="section-label fade-in">Toolkit</p>
-      <h2 class="section-title fade-in">Skills &amp; technologies.</h2>
-    </div>
-    <div class="skills-grid fade-in">
-      <span class="skill-tag">Python</span>
-      <span class="skill-tag">C++</span>
-      <span class="skill-tag">SQL</span>
-      <span class="skill-tag">PyTorch</span>
-      <span class="skill-tag">TensorFlow</span>
-      <span class="skill-tag">Hugging Face</span>
-      <span class="skill-tag">OpenCV</span>
-      <span class="skill-tag">PySpark</span>
-      <span class="skill-tag">LLM Agents</span>
-      <span class="skill-tag">Tool Calling</span>
-      <span class="skill-tag">RAG</span>
-      <span class="skill-tag">LLM Evaluation</span>
-      <span class="skill-tag">FastAPI</span>
-      <span class="skill-tag">Docker</span>
-      <span class="skill-tag">pytest</span>
-      <span class="skill-tag">GCP</span>
-      <span class="skill-tag">AWS</span>
-    </div>
-  </section>
+<!-- experience -->
+<div data-in="experience" hidden class="intro"><h2>Where I’ve worked.</h2><p>Machine learning that has to hold up in production.</p></div>
+<div data-in="experience" hidden class="jobs">
+<section class="job main"><header><h3>Deloitte USI</h3><p>Aug 2023 – Aug 2025</p><p class="role">Data Scientist, Bangalore, India</p></header>
+<ul>
+<li><b>12%</b><span>better forecast accuracy from a pricing engine I architected with GLMs, Pyomo and Gurobi. It also cut infeasible solutions by 30%.</span></li>
+<li><b>4x</b><span>faster processing across our ML and optimization pipelines, using 25% less memory.</span></li>
+<li><b>30%</b><span>better downstream precision from semantic embeddings I developed with MPNet and BERT.</span></li>
+<li><b>GCP</b><span>is where I led the deployment and monitoring of our optimization pipelines, end to end.</span></li>
+</ul></section>
+<section class="job"><header><h3>Samsung R&amp;D Institute</h3><p>Jul 2022 – Dec 2022</p><p class="role">Software Engineering Intern, Bangalore, India</p></header>
+<ul>
+<li><b>C++</b><span>library I built to simulate a local Bixby environment, for reproducible ML testing.</span></li>
+<li><b>TCP/IP</b><span>and Linux sockets behind the multi-threaded systems I developed for high-volume data streams.</span></li>
+</ul></section>
+</div>
 
-  <!-- Contact -->
-  <section id="contact">
-    <div>
-      <p class="section-label fade-in">Contact</p>
-      <h2 class="section-title fade-in">Let's connect.</h2>
-    </div>
-    <div class="contact-links fade-in">
-      <a class="contact-item" href="mailto:snigdhasinha2024@gmail.com">
-        <div>
-          <span class="contact-label">Email</span>
-          snigdhasinha2024@gmail.com
-        </div>
-      </a>
-      <a class="contact-item" href="https://www.linkedin.com/in/snigdha-sinha-bab208193/" target="_blank" rel="noopener">
-        <div>
-          <span class="contact-label">LinkedIn</span>
-          linkedin.com/in/snigdha-sinha-bab208193
-        </div>
-      </a>
-      <a class="contact-item" href="https://github.com/sniisinha" target="_blank" rel="noopener">
-        <div>
-          <span class="contact-label">GitHub</span>
-          github.com/sniisinha
-        </div>
-      </a>
-    </div>
-  </section>
+<!-- research -->
+<div data-in="research" hidden class="intro"><h2>What I’ve studied.</h2><p>How do computer vision models perform on medical images?</p></div>
+<section data-in="research" hidden class="lab">
+<header><h3>Boston University</h3><p>Graduate Research Assistant, Boston, MA</p><p>Apr 2026 – Sep 2026</p></header>
+<div class="flow">
+<div class="step a"><h4>Datasets, checked</h4><p>Medical image sets come in many formats. I built the step that standardizes and validates them, so bad data never gets in.</p></div>
+<div class="to a" aria-hidden="true"></div>
+<div class="step b"><h4>Models, made safe</h4><p>Researchers can upload their own backbone. Only approved formats are accepted, and code hidden in a file can’t run.</p></div>
+<div class="to b" aria-hidden="true"></div>
+<div class="step core"><h4>AutoML</h4><p>LangGraph agents and AutoGluon run the classification and segmentation experiments, routed to CPU or GPU.</p><p>I designed and built the system, with a FastAPI backend and a Gradio interface.</p></div>
+<div class="to out" aria-hidden="true"></div>
+<div class="step end"><h4>Results you can repeat</h4><p>Every model is packaged under the same rules, so an export can be reproduced later.</p></div>
+</div>
+</section>
 
-  <footer>
-    <span>© 2026 Snigdha Sinha</span>
-    <span>Boston, MA</span>
-  </footer>
+<!-- projects -->
+<div data-in="projects" hidden class="intro"><h2>What I’ve built.</h2><p>Flip through the sleeves to see how each one works.</p></div>
+<div data-in="projects" hidden class="crate">
+<div class="deckof" aria-hidden="true">
+<div class="slv d0"><div class="jacket cloth"><div class="in talk"><div class="ask">Can I expense alcohol at a business dinner?</div><div class="ans"><b>It depends</b>It must be listed separately and charged to a non-sponsored discretionary account.<cite>Source: BU Travel &amp; Business Expense Policy, Meals</cite></div></div></div></div>
+<div class="slv d1"><div class="jacket pale"><svg class="photo" viewBox="0 0 400 400" aria-hidden="true"><rect x="28" y="30" width="344" height="190" rx="4" fill="#fff"></rect><rect x="38" y="40" width="324" height="170" fill="#6F909F"></rect><clipPath id="ph"><rect x="38" y="40" width="324" height="170"></rect></clipPath><g clip-path="url(#ph)"><g transform="translate(98 138) scale(1.05)"><path d="M-38 110V74C-36 26 36 26 38 74V110z" fill="#fff"></path><ellipse cx="0" cy="4" rx="24" ry="29" fill="#EFEFEF"></ellipse><path d="M-25 0C-30-40 30-40 25 0C18-16 4-19-25 0z" fill="#22282B"></path><circle cx="-9" cy="5" r="2.600" fill="#22282B"></circle><circle cx="9" cy="5" r="2.600" fill="#22282B"></circle><path d="M-8 17Q0 24 8 17" fill="none" stroke="#22282B" stroke-width="2.400" stroke-linecap="round"></path></g><g transform="translate(200 126) scale(1.05)"><path d="M-28 34C-42-46 42-46 28 34z" fill="#5B6E77"></path><path d="M-38 110V74C-36 26 36 26 38 74V110z" fill="#22282B"></path><ellipse cx="0" cy="4" rx="24" ry="29" fill="#EFEFEF"></ellipse><path d="M-26 28C-38-44 38-44 26 28C22 6 24-6 16-14C2-8-14-8-18-12C-24-2-22 10-26 28z" fill="#5B6E77"></path><circle cx="-9" cy="5" r="2.600" fill="#22282B"></circle><circle cx="9" cy="5" r="2.600" fill="#22282B"></circle><path d="M-8 17Q0 24 8 17" fill="none" stroke="#22282B" stroke-width="2.400" stroke-linecap="round"></path></g><g transform="translate(302 138) scale(1.05)"><path d="M-38 110V74C-36 26 36 26 38 74V110z" fill="#8DAEBD"></path><ellipse cx="0" cy="4" rx="24" ry="29" fill="#EFEFEF"></ellipse><circle cx="0" cy="-30" r="11" fill="#3F4A4F"></circle><path d="M-25-2C-28-36 28-36 25-2C12-18-12-18-25-2z" fill="#3F4A4F"></path><circle cx="-9" cy="5" r="2.600" fill="#22282B"></circle><circle cx="9" cy="5" r="2.600" fill="#22282B"></circle><path d="M-8 17Q0 24 8 17" fill="none" stroke="#22282B" stroke-width="2.400" stroke-linecap="round"></path></g></g><path d="M59 110V94H75M121 94H137V110M137 164V180H121M75 180H59V164" fill="none" stroke="#fff" stroke-width="4"></path><path d="M161 98V82H177M223 82H239V98M239 152V168H223M177 168H161V152" fill="none" stroke="#fff" stroke-width="4"></path><path d="M263 110V94H279M325 94H341V110M341 164V180H325M279 180H263V164" fill="none" stroke="#fff" stroke-width="4"></path><path d="M98 226V250M200 226V250M302 226V250" stroke="#22282B" stroke-width="3"></path><path d="M91 247h14l-7 11zM193 247h14l-7 11zM295 247h14l-7 11z" fill="#22282B"></path><g transform="translate(38 268)"><path d="M0 8Q0 0 8 0H38L48 12H94Q102 12 102 20V88Q102 96 94 96H8Q0 96 0 88z" fill="#8DAEBD"></path><rect x="0" y="22" width="102" height="74" rx="7" fill="#22282B"></rect></g><clipPath id="fca"><circle cx="68" cy="327" r="21"></circle></clipPath><circle cx="68" cy="327" r="21" fill="#B2CEDC"></circle><g clip-path="url(#fca)"><g transform="translate(68 328) scale(0.55)"><path d="M-38 110V74C-36 26 36 26 38 74V110z" fill="#fff"></path><ellipse cx="0" cy="4" rx="24" ry="29" fill="#EFEFEF"></ellipse><path d="M-25 0C-30-40 30-40 25 0C18-16 4-19-25 0z" fill="#22282B"></path><circle cx="-9" cy="5" r="2.600" fill="#22282B"></circle><circle cx="9" cy="5" r="2.600" fill="#22282B"></circle><path d="M-8 17Q0 24 8 17" fill="none" stroke="#22282B" stroke-width="2.400" stroke-linecap="round"></path></g></g><text x="96" y="333" fill="#fff">×4</text><g transform="translate(149 268)"><path d="M0 8Q0 0 8 0H38L48 12H94Q102 12 102 20V88Q102 96 94 96H8Q0 96 0 88z" fill="#8DAEBD"></path><rect x="0" y="22" width="102" height="74" rx="7" fill="#22282B"></rect></g><clipPath id="fcb"><circle cx="179" cy="327" r="21"></circle></clipPath><circle cx="179" cy="327" r="21" fill="#B2CEDC"></circle><g clip-path="url(#fcb)"><g transform="translate(179 328) scale(0.55)"><path d="M-28 34C-42-46 42-46 28 34z" fill="#5B6E77"></path><path d="M-38 110V74C-36 26 36 26 38 74V110z" fill="#22282B"></path><ellipse cx="0" cy="4" rx="24" ry="29" fill="#EFEFEF"></ellipse><path d="M-26 28C-38-44 38-44 26 28C22 6 24-6 16-14C2-8-14-8-18-12C-24-2-22 10-26 28z" fill="#5B6E77"></path><circle cx="-9" cy="5" r="2.600" fill="#22282B"></circle><circle cx="9" cy="5" r="2.600" fill="#22282B"></circle><path d="M-8 17Q0 24 8 17" fill="none" stroke="#22282B" stroke-width="2.400" stroke-linecap="round"></path></g></g><text x="207" y="333" fill="#fff">×7</text><g transform="translate(260 268)"><path d="M0 8Q0 0 8 0H38L48 12H94Q102 12 102 20V88Q102 96 94 96H8Q0 96 0 88z" fill="#8DAEBD"></path><rect x="0" y="22" width="102" height="74" rx="7" fill="#22282B"></rect></g><clipPath id="fcc"><circle cx="290" cy="327" r="21"></circle></clipPath><circle cx="290" cy="327" r="21" fill="#B2CEDC"></circle><g clip-path="url(#fcc)"><g transform="translate(290 328) scale(0.55)"><path d="M-38 110V74C-36 26 36 26 38 74V110z" fill="#8DAEBD"></path><ellipse cx="0" cy="4" rx="24" ry="29" fill="#EFEFEF"></ellipse><circle cx="0" cy="-30" r="11" fill="#3F4A4F"></circle><path d="M-25-2C-28-36 28-36 25-2C12-18-12-18-25-2z" fill="#3F4A4F"></path><circle cx="-9" cy="5" r="2.600" fill="#22282B"></circle><circle cx="9" cy="5" r="2.600" fill="#22282B"></circle><path d="M-8 17Q0 24 8 17" fill="none" stroke="#22282B" stroke-width="2.400" stroke-linecap="round"></path></g></g><text x="318" y="333" fill="#fff">×2</text></svg></div></div>
+<div class="slv d2"><div class="jacket "><div class="in"><div class="hurt"><div><i></i>Clean</div><div><i style="background-position:33.333% 0"></i>Noise</div><div><i style="background-position:66.667% 0"></i>Blur</div><div><i style="background-position:100% 0"></i>Contrast</div></div><div class="score"><div style="background:#ECEEEF"><i style="width:48.03%"></i><span>CNN from scratch</span><b>48.0%</b></div><div style="background:#ECEEEF"><i style="width:74.46%"></i><span>ResNet-50</span><b>74.5%</b></div><div style="background:#ECEEEF"><i style="width:89.51%"></i><span>ViT-B/16</span><b>89.5%</b></div></div><div>Accuracy on clean test images</div></div></div></div>
+<div class="slv d3"><div class="jacket cloth"><div class="in" style="gap:2.200cqw;padding:5cqw 11cqw"><div class="sides"><span>Monsters’ Nexus</span><span>M = monster</span></div><div class="grid8"><span class="n">N</span><span class="m">M1</span><span class="x"></span><span class="n">N</span><span class="n">N</span><span class="x"></span><span class="m">M2</span><span class="n">N</span><span class="p"></span><span class="t">B</span><span class="x"></span><span class="p"></span><span class="t">C</span><span class="x"></span><span class="p"></span><span class="p"></span><span class="t">C</span><span class="p"></span><span class="x"></span><span class="m">M3</span><span class="p"></span><span class="x"></span><span class="t">K</span><span class="t">B</span><span class="p"></span><span class="t">K</span><span class="x"></span><span class="t">B</span><span class="p"></span><span class="x"></span><span class="p"></span><span class="p"></span><span class="t">B</span><span class="p"></span><span class="x"></span><span class="p"></span><span class="t">C</span><span class="x"></span><span class="p"></span><span class="t">C</span><span class="p"></span><span class="p"></span><span class="x"></span><span class="h">H2</span><span class="p"></span><span class="x"></span><span class="t">B</span><span class="p"></span><span class="h">H1</span><span class="t">C</span><span class="x"></span><span class="p"></span><span class="t">K</span><span class="x"></span><span class="p"></span><span class="h">H3</span><span class="n">N</span><span class="n">N</span><span class="x"></span><span class="n">N</span><span class="n">N</span><span class="x"></span><span class="n">N</span><span class="n">N</span></div><div class="sides"><span>Heroes’ Nexus</span><span>H = hero</span></div></div></div></div>
+<div class="slv d4"><div class="jacket ink"><a class="more" href="https://github.com/sniisinha" target="_blank" rel="noopener" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.500 11.500 0 0 0 .5 12c0 5.080 3.290 9.390 7.860 10.910.58.100.79-.25.79-.55v-2.150c-3.200.7-3.870-1.360-3.870-1.360-.52-1.330-1.280-1.680-1.280-1.680-1.040-.72.080-.7.080-.7 1.150.080 1.760 1.190 1.760 1.190 1.030 1.760 2.700 1.250 3.350.95.100-.74.400-1.250.73-1.540-2.550-.29-5.240-1.280-5.240-5.690 0-1.260.45-2.280 1.190-3.090-.12-.29-.52-1.460.11-3.050 0 0 .97-.31 3.160 1.180a10.980 10.980 0 0 1 5.760 0c2.190-1.490 3.160-1.180 3.160-1.180.63 1.590.23 2.760.11 3.050.74.810 1.190 1.830 1.190 3.090 0 4.420-2.700 5.390-5.260 5.680.41.360.78 1.060.78 2.140v3.170c0 .31.21.66.8.55A11.500 11.500 0 0 0 23.500 12 11.500 11.500 0 0 0 12 .5z"></path></svg>See more</a></div></div>
+</div>
+<div class="liner">
+<div aria-live="polite">
+<div class="note"><h3>File Agent &amp; Policy Q&amp;A Assistant</h3><p>An AI agent I built from scratch in Python. It works with files, CSVs and code, and answers policy questions with a verified source. When the documents don’t cover something, it says so instead of guessing.</p><p class="with">Python, Qwen3-14B, BM25</p><a class="cv" href="https://github.com/sniisinha/policy-QA-agent" target="_blank" rel="noopener">View on GitHub</a></div>
+<div class="note" hidden><h3>Vision Transformer &amp; Multi-Face Detection</h3><p>Drop in a folder of photos and it finds every face, then sorts the photos into one folder per person. I also compared Swin Transformer and ConvNeXt as encoders for image segmentation.</p><p class="with">TensorFlow, FaceNet, Swin Transformer, ConvNeXt</p><a class="cv" href="https://github.com/sniisinha/SwinUnet-MultiFace-FaceNet" target="_blank" rel="noopener">View on GitHub</a></div>
+<div class="note" hidden><h3>CIFAR-100 Robustness Benchmark</h3><p>Three image classifiers, from a small CNN to a fine-tuned vision transformer, on the same 100 categories. The benchmark then damages the images in 19 ways to test how well each model holds up.</p><p class="with">PyTorch, ResNet-50, ViT-B/16</p></div>
+<div class="note" hidden><h3>Legends of Valor</h3><p>A turn-based strategy game you play in the terminal. Three heroes defend three lanes on an 8 by 8 board, using the terrain to reach the monsters’ Nexus before their own is overrun.</p><p class="with">Java, JUnit 5</p><a class="cv" href="https://github.com/sniisinha/legendsofvalor" target="_blank" rel="noopener">View on GitHub</a></div>
+<div class="note" hidden><h3>There’s more on GitHub</h3><p>The rest of my code is there to explore, including an image caption generator and a predictive insurance model.</p><a class="cv" href="https://github.com/sniisinha" target="_blank" rel="noopener">See more on GitHub</a></div>
+</div>
+<div class="flip"><button class="before" aria-label="Previous sleeve"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10.500 5.500L4 12l6.500 6.500"></path></svg></button><span>1 of 5</span><button class="after" aria-label="Next sleeve"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13.500 5.500L20 12l-6.500 6.500"></path></svg></button></div>
+</div>
+</div>
 
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('visible'), i * 80);
-        }
-      });
-    }, { threshold: 0.1 });
+<!-- off -->
+<div data-in="off" hidden class="intro"><h2>What’s on repeat.</h2><p>Turn one over.</p></div>
+<div data-in="off" hidden class="rk-wall">
+<div class="rk-tabs" role="group" aria-label="Choose a shelf"><button aria-pressed="true" data-tag="Currently reading">Books</button><button aria-pressed="false" data-tag="Favourites from this year">Films</button><button aria-pressed="false" data-tag="Some current favourites">Music</button><p class="rk-tag">Currently reading</p></div>
+<!-- To add your own line to the back of a cover, put it in an <em> after the name: <i>Kazuo Ishiguro</i><em>Your line.</em> -->
+<div class="rk-row rk-books on">
+<button class="rk-it" aria-pressed="false"><span><span class="rk-front" style="background-color:#B2CEDC;color:#22282B" aria-hidden="false"><svg aria-hidden="true" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><path d="M29 116a29 29 0 1 0 58 0a29 29 0 1 0 -58 0z" fill="#fff"></path><path d="M0 116H100V150H0z" fill="#8DAEBD"></path><path d="M34 122H82V125H34zM42 129H74V132H42z" fill="#fff"></path></svg><b>Klara and the Sun</b></span><span class="rk-rear" style="background-color:#B2CEDC;color:#22282B" aria-hidden="true"><b>Klara and the Sun</b><i>Kazuo Ishiguro</i></span></span></button>
+<button class="rk-it" aria-pressed="false"><span><span class="rk-front" style="background-color:#22282B;color:#fff" aria-hidden="false"><svg aria-hidden="true" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><path d="M0 128L30 92 48 114 70 82 100 118V150H0z" fill="#8DAEBD"></path><path d="M70 82L83 98 74 95 68 101 60 97z" fill="#fff"></path><path d="M30 92L39 103 31 101 23 104 21 103z" fill="#fff"></path><path d="M0 134L24 122 52 134 78 124 100 132V150H0z" fill="#ECEEEF"></path></svg><b>The Great Alone</b></span><span class="rk-rear" style="background-color:#22282B;color:#fff" aria-hidden="true"><b>The Great Alone</b><i>Kristin Hannah</i></span></span></button>
+<button class="rk-it" aria-pressed="false"><span><span class="rk-front" style="background-color:#8DAEBD;color:#22282B" aria-hidden="false"><svg aria-hidden="true" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><path d="M20 109h4v6h-4z" fill="#22282B"></path><path d="M28 105h4v14h-4z" fill="#fff"></path><path d="M36 107.5h4v9h-4z" fill="#22282B"></path><path d="M44 101h4v22h-4z" fill="#fff"></path><path d="M52 95h4v34h-4z" fill="#22282B"></path><path d="M60 103h4v18h-4z" fill="#fff"></path><path d="M68 91h4v42h-4z" fill="#22282B"></path><path d="M76 99h4v26h-4z" fill="#fff"></path><path d="M84 106h4v12h-4z" fill="#22282B"></path></svg><b>The Sound and the Fury</b></span><span class="rk-rear" style="background-color:#8DAEBD;color:#22282B" aria-hidden="true"><b>The Sound and the Fury</b><i>William Faulkner</i></span></span></button>
+</div>
+<div class="rk-row rk-films">
+<button class="rk-it" aria-pressed="false"><span><span class="rk-front" style="background-color:#8DAEBD;color:#fff" aria-hidden="false"><svg aria-hidden="true" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><path d="M51 34a15 15 0 1 0 30 0a15 15 0 1 0 -30 0z" fill="#fff"></path><path d="M32 22a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#ECEEEF"></path><path d="M0 70C24 48 44 50 62 66S88 74 100 62V150H0z" fill="#B2CEDC"></path><path d="M0 92C30 88 44 62 66 66S92 84 100 82V150H0z" fill="#5F7F8E"></path><path d="M0 96C26 84 48 88 64 96S90 100 100 94V150H0z" fill="#22282B"></path></svg><b>Dune: Part Three</b></span><span class="rk-rear" style="background-color:#8DAEBD;color:#22282B" aria-hidden="true"><b>Dune: Part Three</b><i>Denis Villeneuve</i></span></span></button>
+<button class="rk-it" aria-pressed="false"><span><span class="rk-front" style="background-color:#22282B;color:#fff" aria-hidden="false"><svg aria-hidden="true" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><path d="M8 48C26 20 74 20 92 48C74 76 26 76 8 48z" fill="#fff"></path><path d="M31 48a19 19 0 1 0 38 0a19 19 0 1 0 -38 0z" fill="#8DAEBD"></path><path d="M41 48a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z" fill="#22282B"></path><path d="M53.5 41a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z" fill="#fff"></path></svg><b>You Can See Everything</b></span><span class="rk-rear" style="background-color:#22282B;color:#fff" aria-hidden="true"><b>You Can See Everything</b><i>Nathan Fielder and Lance Oppenheim</i></span></span></button>
+<button class="rk-it" aria-pressed="false"><span><span class="rk-front" style="background-color:#B2CEDC;color:#22282B" aria-hidden="false"><svg aria-hidden="true" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><path d="M12 34H88V88H12z" fill="#fff"></path><path d="M12 88L42 58H58L88 88z" fill="#ECEEEF"></path><path d="M12 34H88L50 68z" fill="#8DAEBD"></path><path d="M43 65a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z" fill="#22282B"></path></svg><b>The Invite</b></span><span class="rk-rear" style="background-color:#B2CEDC;color:#22282B" aria-hidden="true"><b>The Invite</b><i>Olivia Wilde</i></span></span></button>
+</div>
+<div class="rk-row rk-music">
+<button class="rk-it" aria-pressed="false"><span><span class="rk-front" style="background-color:#B2CEDC;color:#22282B" aria-hidden="false"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><path d="M22 78a40 40 0 1 0 80 0a40 40 0 1 0 -80 0z" fill="#8DAEBD"></path><path d="M34 78a28 28 0 1 0 56 0a28 28 0 1 0 -56 0z" fill="#ECEEEF"></path><path d="M47 78a15 15 0 1 0 30 0a15 15 0 1 0 -30 0z" fill="#22282B"></path></svg><b>Gracie Abrams</b></span><span class="rk-rear" style="background-color:#B2CEDC;color:#22282B" aria-hidden="true"><b>Gracie Abrams</b></span></span></button>
+<button class="rk-it" aria-pressed="false"><span><span class="rk-front" style="background-color:#22282B;color:#fff" aria-hidden="false"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><path d="M0 44C25 30 40 56 62 44S90 34 100 44v4C90 38 80 48 62 48S25 34 0 48z" fill="#8DAEBD"></path><path d="M0 54C25 43 40 66 62 54S90 44 100 54v4C90 48 80 58 62 58S25 47 0 58z" fill="#B2CEDC"></path><path d="M0 64C25 56 40 76 62 64S90 54 100 64v4C90 58 80 68 62 68S25 60 0 68z" fill="#8DAEBD"></path><path d="M0 74C25 69 40 86 62 74S90 64 100 74v4C90 68 80 78 62 78S25 73 0 78z" fill="#B2CEDC"></path><path d="M0 84C25 82 40 96 62 84S90 74 100 84v4C90 78 80 88 62 88S25 86 0 88z" fill="#8DAEBD"></path></svg><b>Noah Kahan</b></span><span class="rk-rear" style="background-color:#22282B;color:#fff" aria-hidden="true"><b>Noah Kahan</b></span></span></button>
+<button class="rk-it" aria-pressed="false"><span><span class="rk-front" style="background-color:#fff;color:#22282B" aria-hidden="false"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><path d="M0 100V62L38 100z" fill="#22282B"></path><path d="M0 58V40L60 100H42z" fill="#8DAEBD"></path><path d="M100 100H64L100 46z" fill="#B2CEDC"></path></svg><b>Wasia Project</b></span><span class="rk-rear" style="background-color:#fff;color:#22282B" aria-hidden="true"><b>Wasia Project</b></span></span></button>
+</div>
+<div class="rk-ledge" aria-hidden="true"></div>
+<p class="rk-say" aria-live="polite"></p>
+</div>
 
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-  </script>
+</main>
+
+<button class="contact" aria-expanded="false" aria-controls="links"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16a1.500 1.500 0 0 1 1.500 1.500v11a1.500 1.500 0 0 1-1.500 1.500H4a1.500 1.500 0 0 1-1.500-1.500v-11A1.500 1.500 0 0 1 4 5zM3 6.500l9 6.500 9-6.500"></path></svg><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>Contact me</span></button>
+<footer id="links" class="foot"><div><a href="mailto:snigdhasinha2024@gmail.com" aria-label="Email" title="Email"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16a1.500 1.500 0 0 1 1.500 1.500v11a1.500 1.500 0 0 1-1.500 1.500H4a1.500 1.500 0 0 1-1.500-1.500v-11A1.500 1.500 0 0 1 4 5zM3 6.500l9 6.500 9-6.500"></path></svg></a><a href="https://github.com/sniisinha" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.630 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.6.113.82-.258.82-.577 0-.285-.010-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.760-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.540-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.960-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.240 2.873.120 3.176.765.840 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.420.360.810 1.096.810 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.210.690.825.570C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a href="https://www.linkedin.com/in/snigdha-sinha-bab208193/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.850 3.370-1.850 3.601 0 4.267 2.370 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.200 24 24 23.227 24 22.271V1.729C24 .774 23.200 0 22.222 0h.003z"></path></svg></a></div></footer>
+</div>
 </body>
 </html>
