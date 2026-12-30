@@ -113,16 +113,18 @@ h1:focus{outline:none}
 .rk-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:clamp(20px,3.2vh,32px)}.rk-tabs button{min-height:48px;padding:0 24px;border-radius:30px;background:#B2CEDC;font-size:19px;font-weight:700;letter-spacing:-.01em}.rk-tabs button:hover{background:#8DAEBD}.rk-tabs button[aria-pressed=true]{background:#22282B;color:#fff}
 .rk-wall .rk-tag{margin:0 0 0 14px;font-size:20px;font-weight:500;line-height:1.3}
 .rk-row{display:none;height:var(--h);align-items:flex-end;justify-content:space-evenly}.rk-row.on{display:flex;animation:show .3s both}
-.rk-music{--w:min(calc(var(--h)*.88),27vw);--r:1}.rk-films{--w:calc(var(--h)*.6667);--r:2/3}.rk-books{--w:calc(var(--h)*.75);--r:3/4}
+.rk-music{--w:min(calc(var(--h)*.88),27vw);--r:1}.rk-films{--w:calc(var(--h)*.6667);--r:2/3}.rk-books{--w:calc(var(--h)*.655);--r:.655}
 .rk-it{position:relative;flex:none;width:var(--w);aspect-ratio:var(--r);display:block;container-type:inline-size;perspective:1400px;text-align:left;transition:transform .25s cubic-bezier(.2,.7,.3,1)}.rk-it:hover{transform:translateY(-6px)}
 .rk-it>span{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.45,.05,.2,1)}.rk-it[aria-pressed=true]>span{transform:rotateY(180deg)}
 .rk-front,.rk-rear{position:absolute;inset:0;display:block;overflow:hidden;border-radius:3px;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 2px rgba(34,40,43,.35),0 14px 22px -10px rgba(34,40,43,.5)}
 .rk-rear{transform:rotateY(180deg);box-sizing:border-box;padding:10cqw 9cqw;display:flex;flex-direction:column}
-.rk-front svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rk-front svg,.rk-front img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rk-front img{object-fit:cover}
 .rk-front b{position:absolute;left:9cqw;right:7cqw;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(24px,14cqw,42px);line-height:1.02;letter-spacing:-.05em}
-.rk-music .rk-front b{top:8cqw}.rk-films .rk-front b{bottom:9cqw}.rk-books .rk-front b{top:14cqw;left:17cqw}
+.rk-music .rk-front b{top:8cqw}.rk-films .rk-front b{bottom:9cqw}
 .rk-books .rk-front{border-radius:2px 5px 5px 2px}.rk-books .rk-rear{border-radius:5px 2px 2px 5px;padding-right:17cqw}
 .rk-books .rk-front:after,.rk-books .rk-rear:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(34,40,43,.28),rgba(255,255,255,.28) 4%,rgba(34,40,43,.05) 7%,rgba(34,40,43,.26) 9%,rgba(255,255,255,.16) 11%,transparent 16%)}.rk-books .rk-rear:after{transform:scaleX(-1)}
+.rk-books .rk-front:after{background:linear-gradient(90deg,rgba(34,40,43,.22),rgba(255,255,255,.16) 2.5%,transparent 4%,rgba(34,40,43,.2) 5.5%,rgba(255,255,255,.1) 7%,transparent 10%)}
 .rk-rear b{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(24px,11.5cqw,36px);line-height:1.05;letter-spacing:-.05em}
 .rk-rear i{margin-top:6px;font-style:normal;font-weight:700;font-size:clamp(16px,6.5cqw,19px);line-height:1.3}
 .rk-rear em{margin-top:clamp(8px,5cqw,18px);font-style:normal;font-weight:500;font-size:clamp(17px,7.4cqw,21px);line-height:1.35;text-wrap:pretty}
