@@ -118,10 +118,8 @@ h1:focus{outline:none}
 .rk-it>span{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.45,.05,.2,1)}.rk-it[aria-pressed=true]>span{transform:rotateY(180deg)}
 .rk-front,.rk-rear{position:absolute;inset:0;display:block;overflow:hidden;border-radius:3px;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 2px rgba(34,40,43,.35),0 14px 22px -10px rgba(34,40,43,.5)}
 .rk-rear{transform:rotateY(180deg);box-sizing:border-box;padding:10cqw 9cqw;display:flex;flex-direction:column}
-.rk-front svg,.rk-front img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rk-front img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rk-front img{object-fit:cover}
-.rk-front b{position:absolute;left:9cqw;right:7cqw;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(24px,14cqw,42px);line-height:1.02;letter-spacing:-.05em}
-.rk-music .rk-front b{top:8cqw}
 .rk-books .rk-front{border-radius:2px 5px 5px 2px}.rk-books .rk-rear{border-radius:5px 2px 2px 5px;padding-right:17cqw}
 .rk-books .rk-front:after,.rk-books .rk-rear:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(34,40,43,.28),rgba(255,255,255,.28) 4%,rgba(34,40,43,.05) 7%,rgba(34,40,43,.26) 9%,rgba(255,255,255,.16) 11%,transparent 16%)}.rk-books .rk-rear:after{transform:scaleX(-1)}
 .rk-books .rk-front:after{background:linear-gradient(90deg,rgba(34,40,43,.22),rgba(255,255,255,.16) 2.5%,transparent 4%,rgba(34,40,43,.2) 5.5%,rgba(255,255,255,.1) 7%,transparent 10%)}
